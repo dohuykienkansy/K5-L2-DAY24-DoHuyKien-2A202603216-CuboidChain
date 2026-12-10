@@ -1,15 +1,17 @@
 # Phiếu tự kiểm cá nhân · Day 24
 
-Đọc [bài bằng ảnh](../docs/lab/nhap-mon-day-24.html). Tự trả lời rồi mới mở gợi ý. Có thể ghi trên giấy hoặc lưu phiếu PDF trực tiếp từ bài bằng ảnh.
+- **Học viên:** Đỗ Huy Kiên (`2A202603216`) · Lớp `K5-L2`
+- **Tài liệu đối chiếu:** [bài bằng ảnh](../docs/lab/nhap-mon-day-24.html)
 
 | Ca | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Việc cần kiểm thêm hoặc hành động kế tiếp |
 | --- | --- | --- | --- |
-| Ảnh bãi xe · Hướng đầu | | | |
-| Sơ đồ · Đáy hộp | | | |
-| Sơ đồ · Kích thước và tâm | | | |
-| Ảnh Hội An | | | |
-| Lô A | | | |
-| Lô B | | | |
-| Lô C | | | |
+| Ảnh bãi xe · Hướng đầu | Lỗi `E1` (ngược đầu, mức `nang`) — cần quay lại mũi tên `180°` về phía đầu xe, giữ nguyên tâm và kích thước nếu đã khớp. | Xe đen để lộ cụm đèn hậu màu đỏ ở bên phải ảnh (phần đuôi xe), trong khi mũi tên `+x` của hộp sai lại chỉ về phía cụm đèn đỏ đó. | Luôn đối chiếu ảnh camera (đèn pha/kính lái vs đèn hậu đỏ) trước khi chốt góc `yaw` trên góc nhìn Top. |
+| Sơ đồ · Đáy hộp | Lỗi `E2` (hộp lơ lửng, mức `chinh`) — phải **hạ nguyên cả hộp** xuống chạm mặt đường, không kéo riêng cạnh đáy. | Nhìn từ góc Side, hộp sai có khoảng hở rõ dưới đáy so với đường ngang mặt đường trong khi chiều cao `h` vẫn bằng thân xe; kéo riêng cạnh đáy sẽ làm sai chiều cao (`E3`). | Kiểm tra đáy hộp chạm hàng điểm mặt đường ở góc Side/Front trước khi lưu mọi cuboid. |
+| Sơ đồ · Kích thước và tâm | Hộp giữa bị lỗi `E3` (quá nhỏ, cắt vào 2 đầu thân xe) → nới đều các cạnh thiếu. Hộp phải bị lỗi `E7` (lệch tâm, giữ đủ kích thước nhưng trượt lên-phải) → dời nguyên hộp về tâm thân xe. | Hộp giữa trùng tâm nhưng biên hộp lọt vào trong thân xe; hộp phải có đủ kích thước nhưng lệch khỏi hình chiếu thân xe. Xe đen trong ảnh bị xe xanh che một phần thân. | Dùng thêm góc nhìn camera khác và đối chiếu cụm điểm LiDAR theo Bảng 4.3 để ước lượng phần thân bị che, tránh cắt cụt hộp hoặc đẩy tâm lệch về phía sườn có nhiều điểm. |
+| Ảnh Hội An | Chọn nhãn `Pedestrian` (người đi bộ) cho người áo tím đang giữ tay lái xe đạp; không gán `Cyclist`. | Người áo tím đứng cạnh xe đạp chở hàng, hai chân đặt trên mặt đường, chỉ cầm tay lái để dắt xe (khác với người đang ngồi lái xe máy bên phải). | Nếu chân hoặc tư thế bị che khuất thiếu bằng chứng thì chuyển trạng thái chờ kiểm thêm; cần góc ảnh nghiêng/chính diện thấp để thấy rõ vị trí chân và yên xe. |
+| Lô A | **Release** (Giao lô). | Đủ `60` cuboid duy nhất và đủ hạn ngạch, `0` lỗi nặng, lỗi chính `3/60 = 5.0%` (đạt ngưỡng `≤ 5%`), đã quét đủ frame không có `E5`, `0` ca chờ phân xử. | Khóa bộ snapshot, lưu nhật ký `qc5.csv` / `qc5-frames.csv` và ký ban hành lô. |
+| Lô B | **Rework** (Sửa và kiểm lại). | Lượt quét frame xác minh `1` vật bị bỏ sót (`E5`) là người đi bộ ở khoảng cách `22 m ≤ 30 m` → thuộc lỗi `nang`, buộc Rework dù mẫu 60 hộp có `3/60` lỗi chính. | Trả lô về bổ sung hộp `E5`, rà lại các frame có mật độ cao trong `30 m`, sau đó lấy mẫu QC lại. |
+| Lô C | **Hold** (Chờ kiểm / tạm giữ). | Có `1` ca nghi thiếu vật (`pendingE5 = 1`) chưa đủ bằng chứng xác minh, chưa có căn cứ Rework khác. | Ghi nhận tọa độ/frame nghi thiếu, mở thêm các góc camera liên quan và đối chiếu cụm điểm LiDAR tại vị trí đó; chỉ ký lại khi xác minh xong (`Release` nếu không có vật hoặc `Rework` nếu xác minh `E5 ≤ 30 m`). |
 
 Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu:
+- Sau khi đối chiếu, tôi chỉnh rõ hơn cách phân biệt lỗi `E3` (kéo nới cạnh khi hộp cắt vào thân xe nhưng đúng tâm) với lỗi `E7` (dời nguyên hộp khi kích thước đã đủ nhưng tâm trượt) để tránh thao tác kéo 1 góc làm vừa đổi kích thước vừa làm lệch tâm. Điểm cần đặc biệt lưu ý khi làm thật trên dữ liệu VF là các ca người đứng sát xe máy/xe đạp bị che phần chân ở khoảng cách xa `> 25 m`, cần đối chiếu nhiều camera đồng thời hoặc ghi `ambiguous_pending = yes` thay vì đoán.

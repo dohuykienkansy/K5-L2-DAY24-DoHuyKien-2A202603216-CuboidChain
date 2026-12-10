@@ -1,0 +1,8 @@
+round,lat,frame,box_id,class,tac_gia,nguoi_kiem,luot,ma_loi,muc,da_sua,nguon_loi,ghi_chu,co_bi_script_co
+2,L1,s01f01,p13,Car,Kien_T,Kien_K2,2,E3,chinh,co,T,"Siet kich thuoc Don A (+/-5% trong <=30 m; dist=25.5 m): dieu chinh l:3.57->3.72, w:1.59->1.67 theo Bang 4.3 [R-DHK-05]",co
+2,L1,s02f38,p12,Car,Kien_T,Kien_K2,2,E2,chinh,co,T,Cong QC R_DAY bat ca dong thuan bo sot o vong 1 (gap=+0.46 m > 0.30 m tai 32.7 m); ha nguyen hop ve z_ground=-1.70 m [R-DHK-04],co
+2,L1,s02f38,p5,Car,Kien_T,Kien_K2,2,E3,chinh,co,T,"Siet kich thuoc Don A (+/-5% trong <=30 m; dist=5.0 m): dieu chinh l:3.25->3.72, w:1.54->1.67 theo Bang 4.3 [R-DHK-05]",co
+2,L1,s03f07,p3,Car,Kien_T,Kien_K2,2,E8,nhe,co,T,Xe bi khuat phan duoi >20% tren camera nhung occluded=0; bat occluded=1 [R-DHK-01],khong
+2,L1,s05f42,p9,Car,Kien_T,Kien_K2,2,E6,chinh,co,PL,Hop chi con 0 diem (<5) sau khi xoay truc o vong 1; xac minh tren camera la dai phan cach nen xoa [R-DHK-02],co
+2,L1,s04f50,p4,Car,Kien_T,Kien_K1,3,E8,nhe,co,T,Xe o dist=30.6 m bi che khuat >20% phan dau tren camera; bat occluded=1 [R-DHK-01],khong
+2,L1,s05f13,p4,Car,Kien_T,Kien_K1,3,E3,chinh,co,T,"Siet kich thuoc Don A (+/-5% trong <=30 m; dist=6.8 m) con sot sau K1: dieu chinh l:3.53->3.72, w:1.59->1.67 [R-DHK-05]",co

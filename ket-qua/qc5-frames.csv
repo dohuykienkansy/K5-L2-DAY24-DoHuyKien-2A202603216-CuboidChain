@@ -1,0 +1,5 @@
+lat,frame,finding_id,trang_thai,class,dist_m,ma_loi,muc,rule_id,bang_chung,nguoi_kiem,nguoi_phan_xu,ghi_chu
+L1,s01f01,F-01,sach,,,,,R-DHK-02,Quet toan canh 360 do LiDAR + 7 camera trong <=50 m: du 23 hop (gom m2 Car 17.3 m da bo sung o V1); 0 vat thieu E5,Kien_QA,Kien_QA,"Frame mat do trung binh-cao, sach E5"
+L1,s02f10,F-02,sach,,,,,R-DHK-02,Quet frame bay co Bus m1 (18.6 m) va vung bong che phia sau tren 7 camera + LiDAR: du 24 hop; 0 vat thieu E5,Kien_QA,Kien_QA,"Frame bay bong che Bus, sach E5"
+L1,s02f38,F-03,sach,,,,,R-DHK-02,Quet frame bay 22 hop (gom Cyclist p10 gan 5.4 m va Car p12 32.7 m): kiem het goc mu hai ben; 0 vat thieu E5,Kien_QA,Kien_QA,"Frame bay da lop, sach E5"
+L1,s04f50,F-04,sach,,,,,R-DHK-02,Quet frame thua nhat lo (10 hop) uu tien tim vat bo sot <=30 m va 30-50 m: khong co cum >=5 diem chua gan hop; 0 E5,Kien_QA,Kien_QA,"Frame thua uu tien quet E5, sach"
